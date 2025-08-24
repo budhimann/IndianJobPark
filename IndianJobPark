@@ -1,0 +1,328 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { ArrowRight, Download, Mail, Phone, Linkedin, Github, MessageSquare, Rocket, BarChart3, ClipboardList, Wrench, CheckCircle2 } from "lucide-react";
+
+// === UTIL ===
+const container = {
+  hidden: { opacity: 0, y: 24 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
+const Section = ({ id, title, subtitle, children }: any) => (
+  <section id={id} className="scroll-mt-24 py-16 md:py-24">
+    <motion.div
+      variants={container}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.2 }}
+      className="max-w-6xl mx-auto px-4"
+    >
+      <div className="mb-10 md:mb-14">
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight">{title}</h2>
+        {subtitle && (
+          <p className="text-muted-foreground mt-2 max-w-2xl">{subtitle}</p>
+        )}
+      </div>
+      {children}
+    </motion.div>
+  </section>
+);
+
+export default function PortfolioSite() {
+  return (
+    <div className="min-h-screen scroll-smooth bg-gradient-to-b from-white to-slate-50 text-slate-900">
+      {/* NAVBAR */}
+      <header className="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/60 bg-white/80 border-b">
+        <nav className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+          <a href="#home" className="font-extrabold text-xl md:text-2xl tracking-tight">Ramana</a>
+          <div className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#about" className="hover:text-slate-900/80">About</a>
+            <a href="#services" className="hover:text-slate-900/80">Services</a>
+            <a href="#resume" className="hover:text-slate-900/80">Resume</a>
+            <a href="#portfolio" className="hover:text-slate-900/80">Portfolio</a>
+            <a href="#testimonials" className="hover:text-slate-900/80">Testimonials</a>
+            <a href="#blog" className="hover:text-slate-900/80">Blog</a>
+            <a href="#contact" className="hover:text-slate-900/80">Contact</a>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button asChild variant="secondary" className="hidden md:inline-flex">
+              <a href="#contact"><MessageSquare className="h-4 w-4 mr-2"/>Hire Me</a>
+            </Button>
+            <Button asChild>
+              <a href="#" onClick={(e)=>e.preventDefault()}><Download className="h-4 w-4 mr-2"/>Download Resume</a>
+            </Button>
+          </div>
+        </nav>
+      </header>
+
+      {/* HERO */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="absolute inset-0 -z-10 opacity-30 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-200 via-sky-100 to-transparent" />
+        <div className="max-w-6xl mx-auto px-4 py-20 md:py-28 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <motion.h1
+              variants={container}
+              initial="hidden"
+              animate="show"
+              className="text-4xl md:text-6xl font-extrabold leading-tight"
+            >
+              ServiceNow Developer & Data Analytics Enthusiast
+            </motion.h1>
+            <motion.p
+              variants={container}
+              initial="hidden"
+              animate="show"
+              className="mt-5 text-lg text-slate-600 max-w-2xl"
+            >
+              I build workflows in <strong>ServiceNow</strong>, craft <strong>Power BI</strong> dashboards, and help people land better jobs with sharp resumes & interview prep. Friendly, fast, and results‑driven.
+            </motion.p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="rounded-2xl">
+                <a href="#portfolio"><Rocket className="h-5 w-5 mr-2"/>See My Work</a>
+              </Button>
+              <Button asChild size="lg" variant="secondary" className="rounded-2xl">
+                <a href="#services"><Wrench className="h-5 w-5 mr-2"/>What I Offer</a>
+              </Button>
+            </div>
+            <div className="mt-6 flex items-center gap-3">
+              <Badge variant="secondary">Open to Work</Badge>
+              <Badge>Remote & Hyderabad</Badge>
+            </div>
+          </div>
+          <Card className="shadow-xl border-0 bg-white/70 backdrop-blur">
+            <CardContent className="p-6 md:p-8">
+              <ul className="space-y-4 text-slate-700">
+                <li className="flex items-start gap-3"><CheckCircle2 className="h-5 w-5 shrink-0"/> 30–60 min daily ServiceNow practice</li>
+                <li className="flex items-start gap-3"><CheckCircle2 className="h-5 w-5 shrink-0"/> Power BI dashboards with clean UX</li>
+                <li className="flex items-start gap-3"><CheckCircle2 className="h-5 w-5 shrink-0"/> Resume help & job assistance</li>
+                <li className="flex items-start gap-3"><CheckCircle2 className="h-5 w-5 shrink-0"/> Clear, honest communication</li>
+              </ul>
+              <div className="mt-6 grid grid-cols-2 gap-4 text-center">
+                <div className="p-4 rounded-2xl bg-slate-50">
+                  <div className="text-3xl font-bold">20+</div>
+                  <div className="text-xs text-slate-500">Mini automations</div>
+                </div>
+                <div className="p-4 rounded-2xl bg-slate-50">
+                  <div className="text-3xl font-bold">10+</div>
+                  <div className="text-xs text-slate-500">Dashboards delivered</div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <Section id="about" title="About Me" subtitle="Funny, truthful, and big on equality — I’m Ramana from Rajahmundry. I love turning messy processes into clean, automated flows and helping people tell their story with data.">
+        <div className="grid md:grid-cols-2 gap-8">
+          <Card>
+            <CardHeader>
+              <CardTitle>Who I Am</CardTitle>
+            </CardHeader>
+            <CardContent className="text-slate-600 space-y-3">
+              <p>
+                I’m a ServiceNow learner aiming for a technical role, stacking skills in workflow automation, reporting, and clean UI. On the side, I help folks improve resumes and interview prep.
+              </p>
+              <p>
+                Long-term games only: focus, consistency, and patience. If you like fast communication and practical outcomes, we’ll get along.
+              </p>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Quick Facts</CardTitle>
+            </CardHeader>
+            <CardContent className="grid grid-cols-2 gap-3 text-sm">
+              <div className="p-3 rounded-xl bg-slate-50">Timezone: Asia/Kolkata</div>
+              <div className="p-3 rounded-xl bg-slate-50">Based in: Rajahmundry</div>
+              <div className="p-3 rounded-xl bg-slate-50">Email: ramanagadicharla@gmail.com</div>
+              <div className="p-3 rounded-xl bg-slate-50">WhatsApp: +91 89194 42742</div>
+            </CardContent>
+          </Card>
+        </div>
+      </Section>
+
+      {/* SERVICES */}
+      <Section id="services" title="Services" subtitle="A fun, clear stack of offerings for individuals and teams.">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[{
+            icon: BarChart3,
+            title: "Power BI Dashboards",
+            text: "Interactive dashboards with clean visuals and KPIs that tell the story fast.",
+          }, {
+            icon: Wrench,
+            title: "ServiceNow Automation",
+            text: "Catalog items, flows, and SLAs to remove manual work and reduce errors.",
+          }, {
+            icon: ClipboardList,
+            title: "Resume & Job Assistance",
+            text: "ATS-friendly resumes, LinkedIn polish, and interview prep that lands calls.",
+          }, {
+            icon: Rocket,
+            title: "Data Analytics",
+            text: "From messy CSVs to insights — cleaning, modeling, and decision-ready reports.",
+          }].map((s, i) => (
+            <Card key={i} className="hover:shadow-lg transition-shadow rounded-2xl">
+              <CardHeader>
+                <div className="flex items-center gap-3">
+                  <s.icon className="h-5 w-5"/>
+                  <CardTitle className="text-lg">{s.title}</CardTitle>
+                </div>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-600">{s.text}</CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* RESUME */}
+      <Section id="resume" title="Resume" subtitle="Snapshot of experience & learning path.">
+        <div className="relative pl-6 border-l">
+          {[{
+            date: "2025 — Present",
+            title: "ServiceNow Developer (Learning/Projects)",
+            body: "Building small apps, flows, and incident/request workflows in a personal dev instance.",
+          }, {
+            date: "2024 — 2025",
+            title: "Data & Dashboards",
+            body: "Power BI dashboards for practice projects; strong Excel, data cleaning and storytelling.",
+          }, {
+            date: "Earlier",
+            title: "Talent Acquisition & Operations",
+            body: "HR background — stakeholder communication, process coordination, and candidate experience.",
+          }].map((item, i) => (
+            <div key={i} className="mb-8">
+              <div className="text-xs text-slate-500">{item.date}</div>
+              <div className="font-semibold">{item.title}</div>
+              <div className="text-slate-600 text-sm">{item.body}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 flex gap-3">
+          <Button asChild><a href="#" onClick={(e)=>e.preventDefault()}><Download className="h-4 w-4 mr-2"/>Download Resume (PDF)</a></Button>
+          <Button variant="secondary" asChild><a href="#contact">Contact Me</a></Button>
+        </div>
+      </Section>
+
+      {/* PORTFOLIO */}
+      <Section id="portfolio" title="Portfolio" subtitle="Selected work and practice builds. More on request.">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[1,2,3,4,5,6].map((i)=> (
+            <Card key={i} className="rounded-2xl overflow-hidden group">
+              <div className="aspect-video bg-slate-100 grid place-items-center text-slate-400 text-sm">Project Screenshot</div>
+              <CardHeader>
+                <CardTitle className="text-base">Project {i}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-600">Brief description of outcome and tools used.</CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* TESTIMONIALS */}
+      <Section id="testimonials" title="Testimonials" subtitle="What people say about working with me.">
+        <div className="grid md:grid-cols-3 gap-5">
+          {[{
+            name: "Akhil, Product Lead",
+            text: "Quick to understand requirements and communicates clearly. Solid dashboards!",
+          },{
+            name: "Bhargavi, HRBP",
+            text: "Polished my resume and mock interviews — got more callbacks in a week.",
+          },{
+            name: "Sita, Ops Manager",
+            text: "Automated routine approvals and saved countless hours. Great initiative.",
+          }].map((t,i)=> (
+            <Card key={i} className="rounded-2xl">
+              <CardContent className="pt-6 text-slate-700">
+                <p className="mb-4">“{t.text}”</p>
+                <div className="text-sm text-slate-500">— {t.name}</div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* BLOG */}
+      <Section id="blog" title="Blog" subtitle="Notes on ServiceNow, data, and career growth.">
+        <div className="grid md:grid-cols-3 gap-5">
+          {[{
+            title: "ServiceNow: Start with Flow Designer",
+          },{
+            title: "Power BI: Cleaning before Charts",
+          },{
+            title: "Resume: 5 ATS Fixes in 10 Minutes",
+          }].map((p,i)=> (
+            <Card key={i} className="rounded-2xl">
+              <CardHeader>
+                <CardTitle className="text-lg">{p.title}</CardTitle>
+              </CardHeader>
+              <CardContent className="text-sm text-slate-600">Short teaser paragraph. Replace with your post summary or link to full article.</CardContent>
+            </Card>
+          ))}
+        </div>
+      </Section>
+
+      {/* CONTACT */}
+      <Section id="contact" title="Contact" subtitle="Tell me about your project or what you’re looking for. I’ll reply within 24 hours.">
+        <div className="grid md:grid-cols-2 gap-8">
+          <Card className="rounded-2xl">
+            <CardHeader>
+              <CardTitle>Let’s work together</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <form className="space-y-4" onSubmit={(e)=>e.preventDefault()}>
+                <div>
+                  <label className="text-sm">Name</label>
+                  <input className="w-full mt-1 px-3 py-2 rounded-xl border" placeholder="Your name" />
+                </div>
+                <div>
+                  <label className="text-sm">Email</label>
+                  <input type="email" className="w-full mt-1 px-3 py-2 rounded-xl border" placeholder="you@example.com" />
+                </div>
+                <div>
+                  <label className="text-sm">Message</label>
+                  <textarea className="w-full mt-1 px-3 py-2 rounded-xl border min-h-[120px]" placeholder="What do you need help with?" />
+                </div>
+                <div className="flex gap-3">
+                  <Button type="submit" className="rounded-2xl">Send</Button>
+                  <Button variant="secondary" asChild className="rounded-2xl"><a href="mailto:ramanagadicharla@gmail.com"><Mail className="h-4 w-4 mr-2"/>Email</a></Button>
+                </div>
+              </form>
+            </CardContent>
+          </Card>
+          <div className="space-y-4">
+            <Card className="rounded-2xl">
+              <CardContent className="p-6 text-slate-700">
+                <div className="flex items-center gap-3"><Phone className="h-4 w-4"/> <span>WhatsApp: <a className="underline" href="https://wa.me/918919442742" target="_blank" rel="noreferrer">+91 89194 42742</a></span></div>
+                <div className="flex items-center gap-3 mt-2"><Mail className="h-4 w-4"/> <a className="underline" href="mailto:ramanagadicharla@gmail.com">ramanagadicharla@gmail.com</a></div>
+                <div className="flex items-center gap-3 mt-2"><Linkedin className="h-4 w-4"/> <a className="underline" href="#" onClick={(e)=>e.preventDefault()}>LinkedIn</a></div>
+                <div className="flex items-center gap-3 mt-2"><Github className="h-4 w-4"/> <a className="underline" href="#" onClick={(e)=>e.preventDefault()}>GitHub</a></div>
+              </CardContent>
+            </Card>
+            <Card className="rounded-2xl">
+              <CardContent className="p-6">
+                <h4 className="font-semibold mb-2">Availability</h4>
+                <p className="text-sm text-slate-600">Mon–Sat • 9:00–18:00 IST · Remote-friendly</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </Section>
+
+      {/* FOOTER */}
+      <footer className="border-t mt-10">
+        <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-slate-500">© {new Date().getFullYear()} Ramana. All rights reserved.</p>
+          <div className="flex gap-3 text-sm text-slate-600">
+            <a href="#about" className="hover:underline">About</a>
+            <a href="#services" className="hover:underline">Services</a>
+            <a href="#contact" className="hover:underline">Contact</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
